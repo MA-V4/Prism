@@ -1,0 +1,42 @@
+# ── Build output ─────────────────────────────────────────────────
+bin/
+obj/
+out/
+
+# ── NuGet ─────────────────────────────────────────────────────────
+.nuget/
+*.nupkg
+*.snupkg
+project.nuget.cache
+
+# ── Test results ──────────────────────────────────────────────────
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+.msCoverageSourceRootsMapping*
+
+# ── Rider / JetBrains ────────────────────────────────────────────
+.idea/
+*.sln.iml
+
+# ── Visual Studio ─────────────────────────────────────────────────
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ── VS Code ───────────────────────────────────────────────────────
+.vscode/
+
+# ── OS ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Sample / temp log files ───────────────────────────────────────
+*.log
+test.log
+errors.csv
+levels.json
