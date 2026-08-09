@@ -194,5 +194,3 @@ prism/
 - **Build:** dotnet CLI
 
 ---
-
-*Built as part of a portfolio demonstrating language parsing, data indexing, and terminal UI in C#.*
