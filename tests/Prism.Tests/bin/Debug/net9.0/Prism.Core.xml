@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Prism.Core</name>
+    </assembly>
+    <members>
+        <member name="T:Prism.Core.Indexing.FieldStats">
+            <summary>Statistics for a single field across all indexed entries.</summary>
+        </member>
+        <member name="P:Prism.Core.Indexing.FieldStats.TopValues">
+            <summary>Top values by frequency, descending.</summary>
+        </member>
+        <member name="T:Prism.Core.Indexing.LogIndex">
+             <summary>
+             In-memory inverted index over a collection of LogEntry records.
+            
+             Structure:
+               _entries   : all entries in insertion order
+               _index     : field -> value -> list of entry indices into _entries
+            
+             Lookup is O(1) for exact field=value queries.
+             Full scans are O(n).
+             </summary>
+        </member>
+        <member name="P:Prism.Core.Indexing.LogIndex.AllEntries">
+            <summary>All entries in insertion order.</summary>
+        </member>
+        <member name="P:Prism.Core.Indexing.LogIndex.Fields">
+            <summary>All field names seen across all entries.</summary>
+        </member>
+        <member name="M:Prism.Core.Indexing.LogIndex.GetValues(System.String)">
+            <summary>All distinct values seen for a field.</summary>
+        </member>
+        <member name="M:Prism.Core.Indexing.LogIndex.GetByExact(System.String,System.String)">
+            <summary>Exact match: entries where field == value.</summary>
+        </member>
+        <member name="M:Prism.Core.Indexing.LogIndex.GetByContains(System.String,System.String)">
+            <summary>
+            Contains match: entries where field contains value (case-insensitive).
+            Full scan — use for interactive queries only.
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Indexing.LogIndex.GetByPrefix(System.String,System.String)">
+            <summary>
+            Prefix match: entries where field starts with prefix.
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Indexing.LogIndex.GetByNumericRange(System.String,System.Nullable{System.Double},System.Nullable{System.Double})">
+            <summary>
+            Numeric range: entries where field parses as a number
+            and falls within [min, max] (either bound optional).
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Indexing.LogIndex.GetByTimeRange(System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})">
+            <summary>
+            Timestamp range: entries within [from, to] (either bound optional).
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Indexing.LogIndex.AllStats(System.Int32)">
+            <summary>Stats for every field, sorted by entry count descending.</summary>
+        </member>
+        <member name="T:Prism.Core.Parsing.ApacheLogParser">
+             <summary>
+             Parses Apache Common Log Format and Combined Log Format.
+            
+             Common:   %h %l %u %t "%r" %>s %b
+             Combined: Common + "%{Referer}i" "%{User-agent}i"
+            
+             Example:
+               127.0.0.1 - frank [10/Oct/2000:13:55:36 -0700] "GET /index.html HTTP/1.1" 200 2326
+             </summary>
+        </member>
+        <member name="M:Prism.Core.Parsing.ILogParser.Parse(System.String,System.Int64)">
+            <summary>
+            Parse a single raw line into a LogEntry.
+            Returns null if the line should be skipped (blank, comment, unparseable).
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Parsing.ILogParser.Sniff(System.String)">
+            <summary>Quick sniff: does this line look like this format?</summary>
+        </member>
+        <member name="T:Prism.Core.Parsing.JsonLinesParser">
+            <summary>
+            Parses JSON Lines format: one JSON object per line.
+            Nested objects are flattened with dot notation: {"http":{"status":200}} -> http.status=200
+            Arrays are serialised as comma-joined strings.
+            </summary>
+        </member>
+        <member name="T:Prism.Core.Parsing.LogEntry">
+            <summary>
+            A single parsed log record. All field values are stored as strings.
+            Numeric and datetime comparisons are handled by the query evaluator.
+            </summary>
+        </member>
+        <member name="P:Prism.Core.Parsing.LogEntry.LineNumber">
+            <summary>Line number in the source file (1-based).</summary>
+        </member>
+        <member name="P:Prism.Core.Parsing.LogEntry.RawLine">
+            <summary>Raw original line before parsing.</summary>
+        </member>
+        <member name="P:Prism.Core.Parsing.LogEntry.Fields">
+            <summary>
+            All fields parsed from this entry.
+            Keys are lowercased for case-insensitive lookup.
+            </summary>
+        </member>
+        <member name="P:Prism.Core.Parsing.LogEntry.Item(System.String)">
+            <summary>Convenience: get a field value or null.</summary>
+        </member>
+        <member name="P:Prism.Core.Parsing.LogEntry.Timestamp">
+            <summary>Well-known fields surfaced as typed properties when present.</summary>
+        </member>
+        <member name="T:Prism.Core.Parsing.LogfmtParser">
+            <summary>
+            Parses Logfmt format: key=value pairs separated by spaces.
+            Values may be quoted: key="hello world"
+            Boolean flags (bare keys) are stored as "true".
+            </summary>
+        </member>
+        <member name="T:Prism.Core.Parsing.LogReader">
+            <summary>
+            Reads a log file, auto-detects (or uses a fixed) format,
+            and yields parsed <see cref="T:Prism.Core.Parsing.LogEntry"/> records.
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Parsing.LogReader.DetectFormat(System.String)">
+            <summary>Auto-detect format from the first non-blank line of the file.</summary>
+        </member>
+        <member name="M:Prism.Core.Parsing.LogReader.ReadAll(System.String,Prism.Core.Parsing.LogFormat)">
+            <summary>Read and parse every line in the file. Skips unparseable lines.</summary>
+        </member>
+        <member name="M:Prism.Core.Parsing.LogReader.ReadAllAsync(System.String,Prism.Core.Parsing.LogFormat,System.Threading.CancellationToken)">
+            <summary>
+            Async streaming read — useful for large files / tail mode.
+            </summary>
+        </member>
+        <member name="T:Prism.Core.Query.FilterQuery">
+            <summary>Bare filter: level = "error" AND service ~ "api"</summary>
+        </member>
+        <member name="M:Prism.Core.Query.FilterQuery.#ctor(Prism.Core.Query.Expression)">
+            <summary>Bare filter: level = "error" AND service ~ "api"</summary>
+        </member>
+        <member name="T:Prism.Core.Query.SelectQuery">
+            <summary>SELECT level, message WHERE ... SORT BY timestamp DESC LIMIT 50</summary>
+        </member>
+        <member name="M:Prism.Core.Query.SelectQuery.#ctor(System.Collections.Generic.IReadOnlyList{System.String},Prism.Core.Query.Expression,System.String,System.Boolean,System.Nullable{System.Int32})">
+            <summary>SELECT level, message WHERE ... SORT BY timestamp DESC LIMIT 50</summary>
+        </member>
+        <member name="T:Prism.Core.Query.CountQuery">
+            <summary>COUNT WHERE ... / COUNT GROUP BY field</summary>
+        </member>
+        <member name="M:Prism.Core.Query.CountQuery.#ctor(Prism.Core.Query.Expression,System.String)">
+            <summary>COUNT WHERE ... / COUNT GROUP BY field</summary>
+        </member>
+        <member name="T:Prism.Core.Query.TopQuery">
+            <summary>TOP 10 BY timestamp WHERE ...</summary>
+        </member>
+        <member name="M:Prism.Core.Query.TopQuery.#ctor(System.Int32,System.String,System.Boolean,Prism.Core.Query.Expression)">
+            <summary>TOP 10 BY timestamp WHERE ...</summary>
+        </member>
+        <member name="T:Prism.Core.Query.Evaluator">
+            <summary>
+            Evaluates a parsed AST against a LogIndex and returns a QueryResult.
+            </summary>
+        </member>
+        <member name="T:Prism.Core.Query.Lexer">
+             <summary>
+             Tokenises a PQL query string into a flat list of tokens.
+            
+             PQL examples:
+               level = "error"
+               level = "error" AND service ~ "api"
+               SELECT level, message WHERE status >= 500 SORT BY timestamp DESC LIMIT 20
+               COUNT GROUP BY service
+               TOP 10 BY timestamp WHERE level = "error"
+             </summary>
+        </member>
+        <member name="M:Prism.Core.Query.Lexer.Tokenize">
+            <summary>Tokenise the full input and return the token list.</summary>
+        </member>
+        <member name="T:Prism.Core.Query.Parser">
+             <summary>
+             Recursive-descent parser for PQL.
+            
+             Grammar (simplified):
+               query        = select-query | count-query | top-query | filter-query
+               select-query = SELECT field-list [WHERE expr] [SORT BY field [ASC|DESC]] [LIMIT number]
+               count-query  = COUNT [GROUP BY field] [WHERE expr]
+               top-query    = TOP number BY field [ASC|DESC] [WHERE expr]
+               filter-query = expr
+               expr         = or-expr
+               or-expr      = and-expr { OR and-expr }
+               and-expr     = not-expr { AND not-expr }
+               not-expr     = NOT not-expr | primary
+               primary      = LPAREN expr RPAREN | compare
+               compare      = identifier op value
+             </summary>
+        </member>
+        <member name="T:Prism.Core.Streaming.TailFilter">
+            <summary>
+            Applies a PQL filter expression to a stream of LogEntry records.
+            Compiles the filter once on construction.
+            </summary>
+        </member>
+        <member name="T:Prism.Core.Streaming.ExpressionEvaluator">
+            <summary>Static shim so TailFilter can call the private Matches logic.</summary>
+        </member>
+        <member name="T:Prism.Core.Streaming.TailWatcher">
+            <summary>
+            Watches a log file for new lines appended after the initial load.
+            Uses FileSystemWatcher for change notifications and tracks the
+            read position so only new bytes are parsed on each event.
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Streaming.TailWatcher.SeekToEnd">
+            <summary>
+            Seek to the end of the file so only new lines are tailed.
+            Call before Start() if you don't want to replay existing content.
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Streaming.TailWatcher.ReplayThenStart(System.Threading.CancellationToken)">
+            <summary>
+            Replay all existing lines through EntryReceived, then start watching.
+            </summary>
+        </member>
+        <member name="M:Prism.Core.Streaming.TailWatcher.Start">
+            <summary>Start watching for new content (tail only).</summary>
+        </member>
+    </members>
+</doc>

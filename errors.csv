@@ -1,0 +1,6 @@
+﻿level,msg,service,status,ts
+error,connection timeout,db,500,2026-01-01T10:00:01Z
+error,upstream timeout,api,503,2026-01-01T10:00:03Z
+error,new failure,api,500,2026-01-01T11:00:00Z
+error,new failure,api,500,2026-01-01T11:00:00Z
+error,disk full,db,503,2026-01-01T11:00:02Z

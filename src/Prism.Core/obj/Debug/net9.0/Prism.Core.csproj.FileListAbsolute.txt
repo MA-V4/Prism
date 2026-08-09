@@ -1,0 +1,13 @@
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\bin\Debug\net9.0\Prism.Core.deps.json
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\bin\Debug\net9.0\Prism.Core.dll
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\bin\Debug\net9.0\Prism.Core.pdb
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\bin\Debug\net9.0\Prism.Core.xml
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\Prism.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\Prism.Core.AssemblyInfoInputs.cache
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\Prism.Core.AssemblyInfo.cs
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\Prism.Core.csproj.CoreCompileInputs.cache
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\Prism.Core.dll
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\refint\Prism.Core.dll
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\Prism.Core.xml
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\Prism.Core.pdb
+C:\Users\Mihran\Documents\Prism\src\Prism.Core\obj\Debug\net9.0\ref\Prism.Core.dll

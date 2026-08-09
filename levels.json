@@ -1,0 +1,14 @@
+﻿[
+  {
+    "value": "error",
+    "count": 5
+  },
+  {
+    "value": "info",
+    "count": 4
+  },
+  {
+    "value": "warn",
+    "count": 1
+  }
+]

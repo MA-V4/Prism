@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "hklaZ2BiKtM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Mihran\\Documents\\Prism\\src\\Prism.Cli\\Prism.Cli.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Mihran\\.nuget\\packages\\spectre.console\\0.49.1\\spectre.console.0.49.1.nupkg.sha512",
+    "C:\\Users\\Mihran\\.nuget\\packages\\spectre.console.cli\\0.49.1\\spectre.console.cli.0.49.1.nupkg.sha512"
+  ],
+  "logs": []
+}
