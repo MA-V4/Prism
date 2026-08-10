@@ -27,15 +27,15 @@ TestResults/
 *.userosscache
 *.sln.docstates
 
-# ── VS Code ───────────────────────────────────────────────────────
+#  VS Code 
 .vscode/
 
-# ── OS ────────────────────────────────────────────────────────────
+#  OS 
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# ── Sample / temp log files ───────────────────────────────────────
+#  Sample / temp log files
 *.log
 test.log
 errors.csv
